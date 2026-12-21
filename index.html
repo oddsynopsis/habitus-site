@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Habitus learns your warehouse</title>
+<meta name="description" content="Habitus learns how your team handles orders, shipments and client questions, then prepares that work for one-click approval, in your way of working.">
+<meta name="theme-color" content="#0E1116">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Habitus learns your warehouse">
+<meta property="og:description" content="Habitus learns how your team handles orders, shipments and client questions, then prepares that work for one-click approval, in your way of working.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E1116'/%3E%3Cpath d='M9 8v16M23 8v16M9 16h14' stroke='%238CA8FF' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="glass.css">
+<script src="config.js"></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+<a class="skip" href="#problem">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#hero" aria-label="Habitus, back to top">Habitus</a>
+    <nav class="nav-links" id="nav-links" aria-label="Sections">
+      <a href="#problem">Problem</a>
+      <a href="#learns">How it learns</a>
+      <a href="#crew">Crew</a>
+      <a href="#demo">See it work</a>
+      <a href="#segment">Client mix</a>
+      <a href="#margin">Margin</a>
+      <a href="#trust">Trust and pilot</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn primary nav-cta" href="#contact" data-cta>Book a 20-minute scoping call</a>
+    <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links"><span class="sr">Menu</span><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 1 HERO -->
+<section class="hero" id="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div class="hero-panel">
+    <h1 id="h1" class="display">Habitus learns your <span class="flap-word" id="flap">warehouse</span>.</h1>
+    <p class="lede">Your operation runs on how your people actually work. Habitus learns it, runs it, and turns it into margin.</p>
+    <p class="sub">A crew of AI agents that learns how your warehouse runs by watching it, then automates the busywork, smooths the flow, and catches exceptions before they cost you. Hours come back to your floor, orders keep moving to cut-off, and the savings land in your margin. No SOPs to write. Your people approve every action.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="#contact" data-cta>Book a 20-minute scoping call</a>
+      <a class="btn ghost" href="#learns">See how it works</a>
+    </div>
+    <p class="trust-line">Live in six weeks. One site, one workflow, your numbers.</p>
+    </div>
+  </div>
+
+  <div class="wrap wide desk-wrap">
+    <div class="desk" id="desk">
+      <div class="desk-toggle" id="desk-toggle" role="group" aria-label="Show the desk before or after Habitus">
+        <button type="button" data-view="before" aria-pressed="false">Before</button>
+        <button type="button" data-view="after" aria-pressed="true">After</button>
+      </div>
+      <div class="desk-stage" id="desk-stage">
+
+        <!-- AFTER: sits underneath, full width -->
+        <section class="layer layer-after mock" aria-label="After: Monday 14:00 with Habitus. Illustrative.">
+          <div class="layer-in">
+            <div class="layer-tag"><span>Monday 14:00 with Habitus</span><em>Illustrative</em></div>
+            <div class="after-grid">
+              <div class="queue">
+                <div class="queue-head">
+                  <h2 class="queue-title"><span data-ph="company" data-cap>your warehouse</span>: exception queue</h2>
+                </div>
+                <div class="q-table" role="table" aria-label="Exception queue">
+                  <div class="q-row q-th" role="row">
+                    <span role="columnheader">Order</span><span role="columnheader">Client</span><span role="columnheader">Cause</span><span role="columnheader">Prepared action</span><span role="columnheader">Cut-off in</span><span role="columnheader">Status</span>
+                  </div>
+                  <div class="q-row" role="row">
+                    <span role="cell" class="mono">48213</span><span role="cell">Retail client A</span><span role="cell">Short pick</span><span role="cell" class="act">Replenish 40 units from overflow</span>
+                    <span role="cell"><span class="clk" data-secs="7140" data-total="14400">1:59:00</span></span><span role="cell"><span class="chip wait">Waiting for approval</span></span>
+                  </div>
+                  <div class="q-row" role="row">
+                    <span role="cell" class="mono">48240</span><span role="cell">Retail client B</span><span role="cell">Carrier no-show</span><span role="cell" class="act">Rebook pickup, notify client</span>
+                    <span role="cell"><span class="clk" data-secs="3900" data-total="14400">1:05:00</span></span><span role="cell"><span class="chip prep">Prepared</span></span>
+                  </div>
+                  <div class="q-row" role="row">
+                    <span role="cell" class="mono">48255</span><span role="cell">Automotive client C</span><span role="cell">ASN variance</span><span role="cell" class="act">Receive 18, notify supplier</span>
+                    <span role="cell"><span class="clk" data-secs="13200" data-total="14400">3:40:00</span></span><span role="cell"><span class="chip prep">Prepared</span></span>
+                  </div>
+                  <div class="q-row" role="row">
+                    <span role="cell" class="mono">48261</span><span role="cell">Retail client A</span><span role="cell">Address hold</span><span role="cell" class="act">Confirm address with client</span>
+                    <span role="cell"><span class="clk" data-secs="10320" data-total="14400">2:52:00</span></span><span role="cell"><span class="chip wait">Waiting for approval</span></span>
+                  </div>
+                  <div class="q-row" role="row">
+                    <span role="cell" class="mono">48198</span><span role="cell">General client D</span><span role="cell">Short pick</span><span role="cell" class="act">Released to pack</span>
+                    <span role="cell"><span class="clk-done">Done</span></span><span role="cell"><span class="chip done">Cleared</span></span>
+                  </div>
+                  <div class="q-row" role="row">
+                    <span role="cell" class="mono">48177</span><span role="cell">Retail client E</span><span role="cell">Carrier no-show</span><span role="cell" class="act">Pickup rebooked</span>
+                    <span role="cell"><span class="clk-done">Done</span></span><span role="cell"><span class="chip done">Cleared</span></span>
+                  </div>
+                </div>
+              </div>
+              <aside class="mock-card tilt approval" aria-label="Approval card">
+                <p class="mc-kicker">Waiting for approval</p>
+                <h3 class="mc-title">Client update drafted for order 48213</h3>
+                <p class="mc-sub">Approve, edit or reject.</p>
+                <blockquote class="draft">Order 48213 is held by a stock location issue. We are replenishing the pick face and expect to make today’s 16:00 pickup.</blockquote>
+                <p class="evidence">Evidence: WMS hold reason, 40 units in overflow, client rule: no split shipments.</p>
+                <div class="mc-actions">
+                  <button type="button" class="mbtn primary" data-act="Approved by your supervisor and logged.">Approve</button>
+                  <button type="button" class="mbtn" data-act="Opened for edit. Your correction teaches Habitus.">Edit</button>
+                  <button type="button" class="mbtn" data-act="Rejected. Habitus learns from it.">Reject</button>
+                </div>
+                <p class="mstatus" role="status" aria-live="polite"></p>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <!-- BEFORE: clipped by the divider -->
+        <section class="layer layer-before mock" id="layer-before" aria-label="Before: Monday 14:00 today. Illustrative.">
+          <div class="layer-in">
+            <div class="layer-tag"><span>Monday 14:00 today</span><em>Illustrative</em></div>
+            <div class="tabs11" aria-hidden="true">
+              <span class="on">WMS</span><span>Carrier portal A</span><span>Carrier portal B</span><span>Shared inbox</span><span>Hot list</span><span>Client portal</span><span>Routing guide</span><span>ASN log</span><span>Rate card</span><span>Tracking</span><span>Chat</span>
+            </div>
+            <div class="before-grid">
+              <div class="b-box b-inbox">
+                <p class="b-head">Shared inbox <strong class="unread">47 unread</strong></p>
+                <ul>
+                  <li class="u">RE: Where is PO 77120?</li>
+                  <li class="u">Pickup window changed</li>
+                  <li class="u">ASN does not match receipt</li>
+                  <li class="u">FW: short pick, line 3</li>
+                  <li class="u">Status please</li>
+                  <li class="u">RE: RE: carrier no-show</li>
+                  <li class="u">Detention charge query</li>
+                  <li class="u">RE: POD missing, load 5521</li>
+                  <li class="u">Address does not validate</li>
+                  <li>Label spec update</li>
+                </ul>
+              </div>
+              <div class="b-box b-sheet">
+                <p class="b-head">Hot list (spreadsheet)</p>
+                <div class="sheet" role="presentation">
+                  <span class="h">Order</span><span class="h">Issue</span><span class="h">Who</span>
+                  <span class="y">48213</span><span class="y">short pick</span><span class="y">?</span>
+                  <span>48240</span><span>no-show</span><span>M.</span>
+                  <span class="y">48261</span><span class="y">address</span><span class="y">?</span>
+                  <span>48255</span><span>ASN</span><span>J.</span>
+                  <span>48230</span><span>hold</span><span>?</span>
+                  <span class="y">48244</span><span class="y">no POD</span><span class="y">?</span>
+                  <span>48252</span><span>overage</span><span>K.</span>
+                </div>
+              </div>
+              <div class="b-side">
+                <div class="b-box b-portal">
+                  <p class="b-head">Carrier portal</p>
+                  <p class="b-line">Pickup: not confirmed</p>
+                  <div class="b-clocks">
+                    <span class="clk bad" data-secs="2472" data-total="14400">0:41:12</span>
+                    <span class="clk bad" data-secs="1120" data-total="14400">0:18:40</span>
+                    <span class="clk bad" data-secs="4325" data-total="14400">1:12:05</span>
+                  </div>
+                </div>
+                <div class="b-box b-chat">
+                  <p class="b-head">Chat</p>
+                  <p class="ping">Account manager: where is PO 77120?</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="divider" id="divider" role="slider" tabindex="0" aria-label="Compare before and after. Use the left and right arrow keys." aria-valuemin="0" aria-valuemax="100" aria-valuenow="35" aria-valuetext="35% before, 65% after">
+          <span class="d-line"></span>
+          <span class="d-handle" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M9 6 3 12l6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 PROBLEM + TURN (merged) -->
+<section class="sec" id="problem" aria-labelledby="h-problem">
+  <div class="wrap">
+    <p class="idx">02 The problem</p>
+    <h2 id="h-problem" class="h2 reveal">The work that decides your margin is not in your WMS, and your WMS will not fix it.</h2>
+    <p class="body reveal">Your WMS says the order is on hold. It does not say why, who has to answer, or whether it will make the truck. That work happens in five browser tabs, a carrier portal, a shared inbox and a spreadsheet, done by your best people, by hand, against the clock.</p>
+
+    <figure class="spot-fig reveal">
+      <div class="spot" id="spot">
+        <div class="spot-hidden mock" id="spot-hidden">
+          <div class="spot-tabs" aria-hidden="true"><span>WMS</span><span>Carrier portal</span><span>Shared inbox</span><span>Client spreadsheet</span><span>Chat</span></div>
+          <div class="spot-cards">
+            <div class="sc"><p class="sc-t">WMS</p><p>Short pick on one line. Pick face is empty.</p></div>
+            <div class="sc"><p class="sc-t">Carrier portal</p><p>Cut-off 16:00. <span class="clk" data-secs="7080" data-total="14400">1:58:00</span> left.</p></div>
+            <div class="sc"><p class="sc-t">Shared inbox</p><p>Carrier email: pickup confirmed for 16:00. Loads that miss it roll to tomorrow.</p></div>
+            <div class="sc"><p class="sc-t">Client spreadsheet</p><p>Client rule: this retailer never accepts split shipments.</p></div>
+            <div class="sc"><p class="sc-t">Chat</p><p>Floor lead: 40 units are in overflow, not replenished to the pick face.</p></div>
+          </div>
+          <p class="spot-label"><em>Illustrative</em> The work behind one hold</p>
+        </div>
+        <div class="spot-surface mock" id="spot-surface">
+          <div class="wms-bar"><span>WMS</span><span>Outbound orders</span></div>
+          <div class="wms-rows">
+            <p class="wms-row dim"><span class="mono">Order 48207</span><span>RELEASED</span></p>
+            <p class="wms-row dim"><span class="mono">Order 48208</span><span>RELEASED</span></p>
+            <p class="wms-row dim"><span class="mono">Order 48209</span><span>RELEASED</span></p>
+            <p class="wms-row hold"><span class="mono">Order 48213: HOLD</span><span>No reason shown</span></p>
+            <p class="wms-row dim"><span class="mono">Order 48214</span><span>RELEASED</span></p>
+            <p class="wms-row dim"><span class="mono">Order 48215</span><span>RELEASED</span></p>
+            <p class="wms-row dim"><span class="mono">Order 48216</span><span>RELEASED</span></p>
+          </div>
+          <p class="spot-label"><em>Illustrative</em> What your WMS shows</p>
+        </div>
+      </div>
+      <figcaption class="spot-cap">
+        <span>Move your cursor. This is the work your WMS cannot see.</span>
+        <button type="button" class="btn ghost small" id="spot-reveal" aria-pressed="false">Reveal</button>
+      </figcaption>
+    </figure>
+
+    <ul class="cost-cards">
+      <li class="reveal"><h3>Overtime and expedites.</h3><p>Exceptions found at 3 pm are fixed at premium rates.</p></li>
+      <li class="reveal"><h3>Chargebacks and SLA credits.</h3><p>A missed cut-off or a wrong ASN becomes your client’s penalty and your problem.</p></li>
+      <li class="reveal"><h3>Clients who escalate.</h3><p>They ask where the shipment is because nobody told them first.</p></li>
+    </ul>
+
+    <p class="source-strip reveal">78% of shippers put service ahead of price when judging a 3PL, and poor customer service is the most-cited reason a 3PL partnership fails (33%). 66% of 3PLs name rising operating costs as a top challenge. Source: <a href="https://www.inboundlogistics.com/articles/2026-inbound-logistics-perspectives-3pl-market-research-report/" rel="noopener">Inbound Logistics 3PL Perspectives 2026</a>.</p>
+
+    <p class="closing reveal">Your WMS vendor will make the WMS smarter. This work sits between systems and between companies, and nobody owns it.</p>
+
+    <h3 class="h3turn reveal">Other systems need you to explain your operation. Habitus learns it.</h3>
+    <p class="body reveal">Each client has its own rules, each site its own habits, and most of it lives in your supervisors’ heads. Habitus is built from your workflows, not ours.</p>
+    <div class="contrast reveal">
+      <div class="c-col c-other">
+        <h3>What other tools ask of you</h3>
+        <ul>
+          <li>Write and maintain SOPs</li>
+          <li>Map every process</li>
+          <li>Configure rules per client</li>
+          <li>Staff a project team</li>
+          <li>Wait for the vendor roadmap</li>
+        </ul>
+      </div>
+      <div class="c-col c-us">
+        <h3>What Habitus asks of you</h3>
+        <ul>
+          <li>Access to the systems your team already uses</li>
+          <li>A supervisor to approve its work</li>
+        </ul>
+      </div>
+    </div>
+    <p class="closing reveal">Every warehouse has its own habitus. Ours learns yours.</p>
+  </div>
+</section>
+
+<!-- 3 HOW IT LEARNS -->
+<section class="sec" id="learns" aria-labelledby="h-learns">
+  <div class="wrap">
+    <p class="idx">03 How it learns</p>
+    <h2 id="h-learns" class="h2 reveal">Observe. Assist. Improve.</h2>
+
+    <div class="tabs stepper" id="stepper">
+      <div class="tablist" role="tablist" aria-label="How Habitus learns">
+        <button role="tab" id="st-1" aria-controls="sp-1" aria-selected="true"><b>1</b> Observe</button>
+        <button role="tab" id="st-2" aria-controls="sp-2" aria-selected="false" tabindex="-1"><b>2</b> Assist</button>
+        <button role="tab" id="st-3" aria-controls="sp-3" aria-selected="false" tabindex="-1"><b>3</b> Improve</button>
+      </div>
+      <div class="tabpanels">
+        <div role="tabpanel" id="sp-1" aria-labelledby="st-1" class="tabpanel step-panel">
+          <div class="sp-text">
+            <h3 class="panel-title">1. Observe</h3>
+            <p>Habitus watches how your team works exceptions on screen and in the shared mailbox: what they open, what they check, who they contact, what they decide.</p>
+          </div>
+          <div class="mock-card learned">
+            <p class="mc-kicker">Illustrative</p>
+            <h4 class="mc-title">Workflow learned: short pick on a retail order.</h4>
+            <p class="mc-sub">14 cases observed. 3 client-specific variations.</p>
+            <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <div role="tabpanel" id="sp-2" aria-labelledby="st-2" class="tabpanel step-panel">
+          <div class="sp-text">
+            <h3 class="panel-title">2. Assist</h3>
+            <p>Habitus prepares the next action, the carrier chase, the client update, the adjustment, and waits for your supervisor to approve, edit or reject. Every correction teaches it.</p>
+          </div>
+          <div class="mock-card tilt">
+            <p class="mc-kicker">Illustrative · Waiting for approval</p>
+            <h4 class="mc-title">Carrier chase for order 48240</h4>
+            <blockquote class="draft">Pickup for order 48240 was missed today. Please confirm the next available slot before 15:05.</blockquote>
+            <p class="evidence">Evidence: carrier portal shows no pickup scan; cut-off 15:05.</p>
+            <div class="mc-actions">
+              <button type="button" class="mbtn primary" data-act="Approved by your supervisor and logged.">Approve</button>
+              <button type="button" class="mbtn" data-act="Opened for edit. Your correction teaches Habitus.">Edit</button>
+              <button type="button" class="mbtn" data-act="Rejected. Habitus learns from it.">Reject</button>
+            </div>
+            <p class="mstatus" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+        <div role="tabpanel" id="sp-3" aria-labelledby="st-3" class="tabpanel step-panel">
+          <div class="sp-text">
+            <h3 class="panel-title">3. Improve</h3>
+            <p>Habitus shows what it has learned about your operation: the repeat causes, the slow hand-offs, the client rule that triggers most holds, and proposes a better way for you to accept or decline.</p>
+          </div>
+          <div class="mock-card tilt">
+            <p class="mc-kicker">Illustrative · Proposal</p>
+            <h4 class="mc-title">41% of this week’s holds came from one client’s address format.</h4>
+            <p class="mc-sub">Proposed: validate at order entry.</p>
+            <div class="mc-actions">
+              <button type="button" class="mbtn primary" data-act="Accepted. Logged as your decision.">Accept</button>
+              <button type="button" class="mbtn" data-act="Declined. Habitus keeps working the old way.">Decline</button>
+            </div>
+            <p class="mstatus" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Exploded view: dark band. Static layered diagram at rest; 3D when scripts and motion allow. -->
+  <div class="xv" id="xv" data-xv>
+    <div class="xv-track">
+      <div class="xv-stage">
+        <p class="xv-kicker">The system, layer by layer</p>
+        <div class="xv-scene-wrap"><div class="xv-scene" id="xv-scene" aria-hidden="true"></div></div>
+        <ol class="xv-layers" aria-label="The Habitus system, bottom to top">
+          <li data-n="1"><b>Your systems</b><span>WMS, mail and carrier portals. They stay as they are.</span></li>
+          <li data-n="2"><b>Observe</b><span>The browser extension and mail connectors watch the workflows you choose.</span></li>
+          <li data-n="3"><b>Habitus Memory</b><span>What it learns about your operation. Yours, isolated, exportable.</span></li>
+          <li data-n="4"><b>The crew</b><span>Agents prepare the next action from that memory.</span></li>
+          <li data-n="5"><b>Your approval</b><span>A supervisor approves, edits or rejects. Nothing goes out without it.</span></li>
+          <li data-n="6"><b>The optimiser</b><span>Turns every completed case into a better workflow for you to accept or decline.</span></li>
+        </ol>
+        <figure class="xv-loop" aria-label="The loop: Habitus Memory to the crew to the optimiser and back to Habitus Memory.">
+          <div class="loop">
+            <svg class="loop-arrows" viewBox="0 0 440 440" aria-hidden="true" focusable="false">
+              <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="currentColor"/></marker></defs>
+              <path d="M296 120 C 345 170, 362 225, 352 278" marker-end="url(#ah)"/>
+              <path d="M262 330 L 182 330" marker-end="url(#ah)"/>
+              <path d="M88 278 C 78 225, 96 170, 146 120" marker-end="url(#ah)"/>
+            </svg>
+            <div class="node n-mem"><span class="mode">Observe</span><b>Habitus Memory</b><span>knows your operation.</span></div>
+            <div class="node n-crew"><span class="mode">Assist</span><b>The crew</b><span>acts on it, with approval.</span></div>
+            <div class="node n-opt"><span class="mode">Improve</span><b>The optimiser</b><span>turns every completed case into a better workflow.</span></div>
+          </div>
+        </figure>
+        <p class="xv-hint" id="xv-hint" aria-hidden="true">Keep scrolling</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <p class="note reveal">Each workflow moves at its own pace at each site, so a newly acquired building can start in Observe while your main site is already in Assist.</p>
+  </div>
+</section>
+
+<!-- 4 CREW -->
+<section class="sec sec-tint" id="crew" aria-labelledby="h-crew">
+  <div class="wrap">
+    <p class="idx">04 Meet the crew</p>
+    <h2 id="h-crew" class="h2 reveal">Seven agents, each trained on your way of doing one job.</h2>
+    <p class="body reveal">The pilot starts with the first two. The rest follow as Habitus learns more of your operation.</p>
+    <ul class="agents">
+      <li class="agent tilt pilot">
+        <p class="a-flag">Pilot</p><h3>Exception</h3>
+        <dl><dt>Job</dt><dd>Finds stuck orders and shipments and drives the fix before cut-off.</dd>
+        <dt>Learns from</dt><dd>How your supervisors resolve each kind of hold for each client.</dd></dl>
+      </li>
+      <li class="agent tilt pilot">
+        <p class="a-flag">Pilot</p><h3>Client Communication</h3>
+        <dl><dt>Job</dt><dd>Tells the client first and answers status questions, with sources attached.</dd>
+        <dt>Learns from</dt><dd>How your account managers word updates for each client.</dd></dl>
+      </li>
+      <li class="agent tilt">
+        <p class="a-flag">Next</p><h3>Receiving Discrepancy</h3>
+        <dl><dt>Job</dt><dd>Matches ASN, packing slip and count; proposes receive, hold or reject.</dd>
+        <dt>Learns from</dt><dd>How receiving handles overages, shortages and damage per client.</dd></dl>
+      </li>
+      <li class="agent tilt">
+        <p class="a-flag">Next</p><h3>Carrier and Document</h3>
+        <dl><dt>Job</dt><dd>Chases late pickups, missing PODs and BOLs.</dd>
+        <dt>Learns from</dt><dd>Which carrier needs which nudge, and where.</dd></dl>
+      </li>
+      <li class="agent tilt">
+        <p class="a-flag">Next</p><h3>Inventory Reconciliation</h3>
+        <dl><dt>Job</dt><dd>Compares WMS stock with the client’s file and sorts variances by likely cause.</dd>
+        <dt>Learns from</dt><dd>How inventory control investigates and adjusts.</dd></dl>
+      </li>
+      <li class="agent tilt">
+        <p class="a-flag">Next</p><h3>Returns</h3>
+        <dl><dt>Job</dt><dd>Matches returns to RMAs and applies disposition rules.</dd>
+        <dt>Learns from</dt><dd>Each client’s grading and restock rules.</dd></dl>
+      </li>
+      <li class="agent tilt">
+        <p class="a-flag">Next</p><h3>Billing and Freight Audit</h3>
+        <dl><dt>Job</dt><dd>Finds unbilled work and carrier overcharges.</dd>
+        <dt>Learns from</dt><dd>Each client’s rate card as billing applies it.</dd></dl>
+      </li>
+    </ul>
+    <div class="handoff reveal">
+      <ol>
+        <li>Receiving finds a short.</li>
+        <li>Exception flags the orders it blocks.</li>
+        <li>Client Communication tells the client.</li>
+        <li>Carrier and Document confirms delivery.</li>
+        <li>Billing invoices it.</li>
+      </ol>
+      <p>One log, start to finish.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 SEE IT WORK -->
+<section class="sec" id="demo" aria-labelledby="h-demo">
+  <div class="wrap">
+    <p class="idx">05 See it work</p>
+    <h2 id="h-demo" class="h2 reveal">One exception, minute by minute. Pick the vertical.</h2>
+
+    <div class="tabs scenarios" id="scenarios">
+      <div class="tablist" role="tablist" aria-label="Scenario vertical">
+        <button role="tab" id="sc-A" aria-controls="scp" aria-selected="true" data-key="A">Retail cut-off</button>
+        <button role="tab" id="sc-B" aria-controls="scp" aria-selected="false" tabindex="-1" data-key="B">Automotive ASN</button>
+        <button role="tab" id="sc-C" aria-controls="scp" aria-selected="false" tabindex="-1" data-key="C">Client status</button>
+      </div>
+      <div class="demo-controls" id="demo-controls">
+        <button type="button" class="btn ghost small" id="demo-pause" aria-pressed="false">Pause</button>
+        <button type="button" class="btn ghost small" id="demo-replay">Replay</button>
+        <button type="button" class="btn ghost small" id="demo-all">Show all</button>
+      </div>
+      <div class="tabpanels">
+        <div role="tabpanel" id="scp" aria-labelledby="sc-A" class="tabpanel scn">
+          <h3 class="panel-title" id="scn-title">Retail order at risk of missing cut-off</h3>
+          <p class="illus-tag">Illustrative scenario</p>
+          <ol class="timeline" id="scn-steps">
+            <li class="step" data-who="habitus"><span class="t">13:42</span><span class="who">Habitus</span><p>Order 48213 for a retail client goes on hold: short pick on one line. Carrier cut-off is 16:00.</p></li>
+            <li class="step" data-who="habitus"><span class="t">13:43</span><span class="who">Habitus</span><p>Checks stock. 40 units sit in an overflow location not yet replenished to the pick face.</p></li>
+            <li class="step" data-who="habitus"><span class="t">13:44</span><span class="who">Habitus</span><p>Applies a rule learned from your team: this retailer never accepts split shipments. Prepares a replenishment request instead of a split.</p></li>
+            <li class="step" data-who="supervisor"><span class="t">13:46</span><span class="who">Supervisor</span><p>Approves with one click.</p></li>
+            <li class="step" data-who="habitus"><span class="t">14:20</span><span class="who">Habitus</span><p>Pick completes. Order released to pack.</p></li>
+            <li class="step" data-who="habitus"><span class="t">14:21</span><span class="who">Habitus</span><p>Drafts a client note: “Order 48213 had a stock location issue, now resolved. On schedule for today’s 16:00 pickup.”</p></li>
+            <li class="step" data-who="supervisor"><span class="t">14:22</span><span class="who">Supervisor</span><p>Approves the note.</p></li>
+            <li class="step" data-who="habitus"><span class="t">15:48</span><span class="who">Habitus</span><p>Order loaded. Exception closed and logged.</p></li>
+          </ol>
+          <p class="result" id="scn-result"><b>Result</b> Cut-off met, client told before asking, two approvals from one supervisor.</p>
+        </div>
+      </div>
+    </div>
+    <p class="closing reveal">In every scenario a person approved every outbound message and every change.</p>
+  </div>
+</section>
+
+<!-- 6 ANY CLIENT MIX -->
+<section class="sec sec-tint" id="segment" aria-labelledby="h-segment">
+  <div class="wrap">
+    <p class="idx">06 Any client mix</p>
+    <h2 id="h-segment" class="h2 reveal">Built around <span data-ph="segment-phrase">3PL</span> operations, whatever your client mix.</h2>
+    <p class="body reveal">Every client brings its own rules: the retailer that refuses split shipments, the OEM programme with its own discrepancy format. Habitus learns each client’s rules from how your team already handles them.</p>
+    <ul class="mix reveal">
+      <li data-seg="automotive"><b>Automotive</b><span>JIT, call-off, line-side, premium freight</span></li>
+      <li data-seg="retail"><b>Retail and e-commerce</b><span>OTIF, routing guide, chargeback, RMA</span></li>
+      <li data-seg="general"><b>General warehousing</b><span>SLA, rate card, accessorials, multi-site</span></li>
+      <li><b>Cold chain</b><span>Temperature excursion, dwell, shelf life</span></li>
+      <li><b>Pharma and healthcare</b><span>Lot, expiry, quarantine hold</span></li>
+      <li><b>Food and beverage</b><span>Best-before, rotation, short-dated stock</span></li>
+      <li><b>Industrial distribution</b><span>Back-order, kitting, partial release</span></li>
+    </ul>
+    <p class="closing reveal">The agents and the approval step are the same. The rules each client brings are what Habitus learns.</p>
+  </div>
+</section>
+
+<!-- 7 MARGIN -->
+<section class="sec" id="margin" aria-labelledby="h-margin">
+  <div class="wrap">
+    <p class="idx">07 The margin</p>
+    <h2 id="h-margin" class="h2 reveal">Where the margin comes back.</h2>
+    <p class="body reveal">In a thin-margin business a small saving is a large share of profit. Put in your own numbers and see what clearing exceptions faster is worth at <span data-ph="company">your warehouse</span>.</p>
+
+    <ol class="levers">
+      <li class="reveal"><b>1</b><h3>Hours returned.</h3><p>Lookups, chasing and drafting done by Habitus; your people review and approve.</p></li>
+      <li class="reveal"><b>2</b><h3>Penalties and expedites avoided.</h3><p>Orders cleared before cut-off; discrepancies caught at the dock.</p></li>
+      <li class="reveal"><b>3</b><h3>Revenue recovered.</h3><p>Billable work that was done but never invoiced.</p></li>
+      <li class="reveal"><b>4</b><h3>Growth without headcount.</h3><p>More clients on the same customer service team.</p></li>
+    </ol>
+
+    <div class="calc" id="calc">
+      <form class="calc-in" id="calc-form" autocomplete="off" novalidate>
+        <div class="calc-head">
+          <h3>Your numbers</h3>
+          <label class="cur">Currency
+            <select id="c-cur"><option value="">None</option><option value="€">€</option><option value="£">£</option><option value="$">$</option></select>
+          </label>
+        </div>
+        <div class="field"><label for="c-sites">Sites</label><input id="c-sites" type="number" inputmode="numeric" min="0" step="1" value="3"><p class="fn"></p></div>
+        <div class="field"><label for="c-exc">Exceptions per site per week</label><input id="c-exc" type="number" inputmode="numeric" min="0" step="1" value="150"><p class="fn">Illustrative</p></div>
+        <div class="field"><label for="c-min">Minutes of handling per exception today</label><input id="c-min" type="number" inputmode="decimal" min="0" step="1" value="20"><p class="fn">Illustrative</p></div>
+        <div class="field"><label for="c-share">Share of that time Habitus prepares (%)</label><input id="c-share" type="number" inputmode="decimal" min="0" max="100" step="1" value="50"><p class="fn">Assumption to test in the pilot; a person still reviews and approves</p></div>
+        <div class="field"><label for="c-labour">Loaded labour cost per hour</label><input id="c-labour" type="number" inputmode="decimal" min="0" step="0.5" value="32"><p class="fn">Your currency</p></div>
+        <div class="field"><label for="c-pen">Penalties, credits and expedites last year</label><input id="c-pen" type="number" inputmode="decimal" min="0" step="100" value="0"><p class="fn">Optional</p></div>
+        <div class="field"><label for="c-avoid">Share of those you judge avoidable (%)</label><input id="c-avoid" type="number" inputmode="decimal" min="0" max="100" step="1" value="0"><p class="fn">Optional</p></div>
+        <div class="field"><label for="c-bill">Annual billing</label><input id="c-bill" type="number" inputmode="decimal" min="0" step="1000" value="0"><p class="fn">Optional</p></div>
+        <div class="field"><label for="c-unbilled">Share of work you believe goes unbilled (%)</label><input id="c-unbilled" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="0"><p class="fn">Optional</p></div>
+        <div class="field"><label for="c-rev">Annual revenue</label><input id="c-rev" type="number" inputmode="decimal" min="0" step="10000" placeholder=""><p class="fn">Needed for the margin view</p></div>
+        <div class="field"><label for="c-margin">Current net margin (%)</label><input id="c-margin" type="number" inputmode="decimal" min="0" max="100" step="0.1" placeholder=""><p class="fn">Needed for the margin view</p></div>
+      </form>
+
+      <div class="calc-out" aria-live="polite">
+        <div class="big">
+          <div><p class="k">Hours returned per year</p><p class="v" id="o-hours">3,900</p></div>
+          <div><p class="k">Total value per year</p><p class="v" id="o-total">124,800</p></div>
+          <div><p class="k">Capacity freed</p><p class="v" id="o-fte">2.2 <small>FTE</small></p><p class="kn">1,800 hours a year per full-time equivalent is a planning convention.</p></div>
+        </div>
+        <dl class="breakdown">
+          <div><dt>Labour value</dt><dd id="o-labour">124,800</dd></div>
+          <div><dt>Penalties avoided</dt><dd id="o-pen">0</dd></div>
+          <div><dt>Revenue recovered</dt><dd id="o-rec">0</dd></div>
+        </dl>
+        <div class="bridge" id="bridge" hidden>
+          <h4>Margin bridge</h4>
+          <div class="br-rows" id="br-rows"></div>
+          <p class="br-note" id="br-note"></p>
+        </div>
+        <p class="bridge-wait" id="bridge-wait">Add your annual revenue and current net margin to see the margin bridge.</p>
+        <p class="estimate">An estimate from your inputs, to be validated in a six-week pilot. Not a forecast or a guarantee.</p>
+        <div class="calc-actions">
+          <button type="button" class="btn ghost small" id="calc-share">Copy link with my numbers</button>
+          <span class="share-status" id="share-status" role="status" aria-live="polite"></span>
+        </div>
+        <noscript><p class="note">The calculator needs JavaScript. With the defaults shown, 3 sites give 3,900 hours returned a year.</p></noscript>
+      </div>
+    </div>
+
+    <p class="closing reveal">Every month Habitus has learned more of your operation, so its value grows while your cost of running it does not.</p>
+  </div>
+</section>
+
+<!-- 8 TRUST AND PILOT -->
+<section class="sec sec-tint" id="trust" aria-labelledby="h-trust">
+  <div class="wrap">
+    <p class="idx">08 Trust and the pilot</p>
+    <h2 id="h-trust" class="h2 reveal">It watches the work, not the worker. You hold the controls.</h2>
+    <ul class="tiles">
+      <li class="reveal"><h3>You approve everything.</h3><p>Nothing is sent, changed or adjusted without a person’s approval.</p></li>
+      <li class="reveal"><h3>One log.</h3><p>Habitus records every action it prepares and every approval, with time and name. Export it whenever you like.</p></li>
+      <li class="reveal"><h3>What it sees.</h3><p>The screens and mailboxes involved in the workflows you choose. Login screens are excluded, so passwords are never captured.</p></li>
+      <li class="reveal"><h3>Your memory is yours.</h3><p>What Habitus learns belongs to you, is isolated from every other customer, can be exported, and is deleted on request.</p></li>
+      <li class="reveal"><h3>How it connects.</h3><p>A browser extension for your browser-based systems. Connectors for Google mail and Outlook today; others, such as Teams and Slack, built during your six weeks. No integration project.</p></li>
+      <li class="reveal"><h3>Site by site.</h3><p>Start with one building and one workflow. Pause Habitus at any time.</p></li>
+    </ul>
+
+    <h2 id="pilot" class="h2 again reveal">Six weeks, one site, one workflow, your numbers.</h2>
+    <ol class="pilot-line">
+      <li class="reveal"><p class="when">Before week 1</p><h3>Scoping call</h3><p>Pick the site, the workflow and the success measures.</p><p class="you"><b>You provide</b> A sponsor and a supervisor</p></li>
+      <li class="reveal"><p class="when">Weeks 1 and 2</p><h3>Observe</h3><p>Habitus watches the chosen workflow and builds its memory. Your team works as usual.</p><p class="you"><b>You provide</b> Access for the users involved, and the shared mailbox</p></li>
+      <li class="reveal"><p class="when">Weeks 3 to 6</p><h3>Assist</h3><p>Habitus prepares actions; your supervisor approves, edits or rejects. Connectors you need are added.</p><p class="you"><b>You provide</b> A short daily approval session and a brief weekly review</p></li>
+      <li class="reveal"><p class="when">End of week 6</p><h3>Results review</h3><p>Review against your baseline, with the first improvement proposals.</p><p class="you"><b>You provide</b> A go or no-go decision</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 9 FINAL CTA -->
+<section class="sec cta" id="contact" aria-labelledby="h-contact">
+  <div class="wrap">
+    <p class="idx">09 Next step</p>
+    <h2 id="h-contact" class="h2 reveal">Show us one workflow at <span data-ph="company">your warehouse</span>. We will show you what Habitus learned.</h2>
+    <p class="body reveal">A free 20-minute call, with no commitment, to pick the site, the workflow and the numbers that would make a pilot a yes. We work out pricing with you on the call.</p>
+
+    <div class="cta-grid">
+      <form class="contact-form" id="contact-form" novalidate>
+        <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
+        <div class="field"><label for="f-company">Company</label><input id="f-company" name="company" type="text" autocomplete="organization" required></div>
+        <div class="field"><label for="f-role">Role</label><input id="f-role" name="role" type="text" autocomplete="organization-title"></div>
+        <div class="field"><label for="f-sites">Number of sites</label><input id="f-sites" name="sites" type="number" inputmode="numeric" min="1" step="1"></div>
+        <div class="field wide"><label for="f-pain">Biggest operational pain</label><textarea id="f-pain" name="pain" rows="2"></textarea></div>
+        <fieldset class="field wide choice">
+          <legend>How would you like to start?</legend>
+          <label><input type="radio" name="start" value="Paid pilot"> Paid pilot</label>
+          <label><input type="radio" name="start" value="Design partnership"> Design partnership</label>
+          <label><input type="radio" name="start" value="Not sure yet" checked> Not sure yet</label>
+        </fieldset>
+        <div class="wide form-actions">
+          <button type="submit" class="btn primary" id="form-submit">Book a 20-minute scoping call</button>
+        </div>
+        <p class="form-msg wide" id="form-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- 10 FAQ -->
+<section class="sec sec-tint" id="faq" aria-labelledby="h-faq">
+  <div class="wrap narrow">
+    <p class="idx">10 FAQ</p>
+    <h2 id="h-faq" class="h2 reveal">FAQ’s</h2>
+    <div class="faq">
+      <details><summary>Our WMS vendor is adding AI agents. Why not wait?</summary><p>Their agents will improve what happens inside the WMS. Habitus works on what sits between your WMS, your carriers and your clients, across whichever systems each site runs, and it starts now. Your WMS stays the system of record.</p></details>
+      <details><summary>Is watching screens a privacy problem?</summary><p>Habitus observes the workflows you choose, not individuals’ performance. Login screens are excluded. Tell your team what it does; in Europe, involve your works council and data protection officer early.</p></details>
+      <details><summary>How accurate is it, and does a person approve?</summary><p>You see every action before it happens, with the evidence behind it, and a person approves, edits or rejects it. Every edit and rejection teaches it. The pilot reports how often prepared actions are approved unchanged.</p></details>
+      <details><summary>Which systems does it work with?</summary><p>Browser-based systems through the extension, and Google mail and Outlook through connectors. Further connectors are built during onboarding.</p></details>
+      <details><summary>Who owns what it learns?</summary><p>You do. It is isolated from every other customer, exportable and deleted on request.</p></details>
+      <details><summary>How fast do we see value?</summary><p>Assist starts in week 3. You have results against your own baseline at week 6.</p></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+</body>
+</html>
