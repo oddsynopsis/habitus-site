@@ -681,7 +681,10 @@
         var btn = $('#form-submit');
         if (btn) btn.disabled = true;
         say('Sending...');
-        fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) })
+        // Form-encoded body keeps this a CORS "simple request" (no preflight), which most form services expect from a browser.
+        var body = new URLSearchParams();
+        Object.keys(payload).forEach(function (k) { body.append(k, payload[k]); });
+        fetch(endpoint, { method: 'POST', headers: { 'Accept': 'application/json' }, body: body })
           .then(function (r) {
             return r.json().catch(function () { return {}; }).then(function (body) {
               if (!r.ok || body.success === false || body.success === 'false') {
