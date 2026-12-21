@@ -651,31 +651,30 @@
       if (extra) msg.appendChild(extra);
     }
     function summary(data) {
-      return ['Habitus scoping call request', 'Name: ' + data.name, 'Company: ' + data.company, 'Role: ' + data.role, 'Sites: ' + data.sites, 'Pain: ' + data.pain, 'Start: ' + data.start].join('\n');
+      return ['Habitus scoping call request', 'Name: ' + data.name, 'Email: ' + data.email, 'Company: ' + data.company, 'Role: ' + data.role, 'Sites: ' + data.sites, 'Pain: ' + data.pain, 'Start: ' + data.start].join('\n');
     }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var name = form.elements.name, company = form.elements.company, bad = null;
-      [name, company].forEach(function (f) {
-        var empty = !f.value.trim();
-        f.classList.toggle('invalid', empty); f.setAttribute('aria-invalid', empty ? 'true' : 'false');
-        if (empty && !bad) bad = f;
+      var name = form.elements.name, company = form.elements.company, email = form.elements.email, bad = null, badEmail = false;
+      [name, email, company].forEach(function (f) {
+        var v = f.value.trim();
+        var invalid = !v || (f === email && !/^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']{2,}$/.test(v));
+        f.classList.toggle('invalid', invalid); f.setAttribute('aria-invalid', invalid ? 'true' : 'false');
+        if (invalid && !bad) { bad = f; badEmail = f === email && !!v; }
       });
-      if (bad) { say('Please add your name and company.'); bad.focus(); return; }
+      if (bad) { say(badEmail ? 'Please enter a valid email address so we can reply.' : 'Please add your name, work email and company.'); bad.focus(); return; }
       var data = {
-        name: name.value.trim().slice(0, 120), company: company.value.trim().slice(0, 120),
+        name: name.value.trim().slice(0, 120), email: email.value.trim().slice(0, 160), company: company.value.trim().slice(0, 120),
         role: form.elements.role.value.trim().slice(0, 120), sites: form.elements.sites.value.trim().slice(0, 6),
         pain: form.elements.pain.value.trim().slice(0, 500), start: (form.querySelector('input[name="start"]:checked') || {}).value || ''
       };
       var endpoint = typeof CFG.formEndpoint === 'string' && /^https:\/\//.test(CFG.formEndpoint) ? CFG.formEndpoint : '';
       if (endpoint && window.fetch) {
         var payload = data;
-        if (/formsubmit\.co/.test(endpoint)) {
+        if (/formspree\.io/.test(endpoint)) {
           payload = {
-            name: data.name, company: data.company, role: data.role, sites: data.sites, pain: data.pain, start: data.start,
-            _subject: 'Habitus scoping call: ' + data.company,
-            _template: 'table',
-            _captcha: 'false'
+            name: data.name, email: data.email, company: data.company, role: data.role, sites: data.sites, pain: data.pain, start: data.start,
+            _subject: 'Habitus scoping call: ' + data.company
           };
         }
         var btn = $('#form-submit');
