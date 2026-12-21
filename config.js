@@ -18,5 +18,5 @@ window.HABITUS_CONFIG = {
 
   // Submissions are POSTed to formEndpoint. Keep the destination email out of this file.
   bookingUrl: '',        // e.g. 'https://cal.example/your-name/20min'  (all primary buttons use it once set)
-  formEndpoint: 'https://balmy-moss-602.forms.space/untitled-form-rmc0ku'     // Optional https URL that accepts a JSON POST.
+  formEndpoint: 'https://formspree.io/f/xyejnbyg'     // Optional https URL that accepts a JSON POST.
 };

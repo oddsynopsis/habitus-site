@@ -8,7 +8,7 @@ One page, plain HTML, CSS and JavaScript. No build step and no dependencies: the
 
 ## Deploy
 
-Upload the folder to any static host (Cloudflare Pages "Direct upload", Netlify, GitHub Pages). `_headers` (Cloudflare Pages / Netlify) sets a strict content security policy and other security headers. Try it on a preview deploy first. If you change the form endpoint host, update `connect-src` in `_headers`.
+Upload the folder to any static host (Cloudflare Pages "Direct upload", Netlify, GitHub Pages). `_headers` (Cloudflare Pages / Netlify) sets a strict content security policy and other security headers. Try it on a preview deploy first. If you change the form endpoint host, update `connect-src` in `_headers` (currently formspree.io).
 
 ## Tailor it per prospect
 
